@@ -3,6 +3,7 @@ package com.ssafy.BaeAndChoi.board.application;
 import com.ssafy.BaeAndChoi.board.domain.Board;
 import com.ssafy.BaeAndChoi.board.dto.BoardInputDTO;
 import com.ssafy.BaeAndChoi.board.repository.BoardRepository;
+import com.ssafy.BaeAndChoi.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +25,13 @@ public class BoardService {
 
         boardRepository.save(board);
         return "success create board";
+    }
+
+    public String deleteBoardById(int id) {
+        if(!boardRepository.existsById(id)) {
+            throw new BadRequestException("Board not found");
+        }
+        boardRepository.deleteById(id);
+        return "success delete board";
     }
 }
