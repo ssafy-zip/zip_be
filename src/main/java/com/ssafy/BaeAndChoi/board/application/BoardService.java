@@ -1,37 +1,19 @@
 package com.ssafy.BaeAndChoi.board.application;
 
-import com.ssafy.BaeAndChoi.board.domain.Board;
-import com.ssafy.BaeAndChoi.board.dto.BoardInputDTO;
-import com.ssafy.BaeAndChoi.board.repository.BoardRepository;
-import com.ssafy.BaeAndChoi.exception.BadRequestException;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import com.ssafy.BaeAndChoi.board.dto.BoardRequestDTO;
+import com.ssafy.BaeAndChoi.board.dto.BoardResponseDTO;
+import com.ssafy.BaeAndChoi.board.dto.BoardUpdateDTO;
 
-@Service
-@RequiredArgsConstructor
-public class BoardService {
-    private final BoardRepository boardRepository;
+import java.util.List;
 
-    public String createBoard(BoardInputDTO input) {
-        Board board = Board.builder()
-                .userId(input.getUserId())
-                .title(input.getTitle())
-                .content(input.getContent())
-                .createdAt(input.getCreatedAt())
-                .updatedAt(input.getUpdatedAt())
-                .views(input.getViews())
-                .likes(input.getLikes())
-                .build();
+public interface BoardService {
+    BoardResponseDTO createBoard(BoardRequestDTO dto);
 
-        boardRepository.save(board);
-        return "success create board";
-    }
+    BoardResponseDTO getBoardById(Integer id);
 
-    public String deleteBoardById(int id) {
-        if(!boardRepository.existsById(id)) {
-            throw new BadRequestException("Board not found");
-        }
-        boardRepository.deleteById(id);
-        return "success delete board";
-    }
+    List<BoardResponseDTO> getAllBoards();
+
+    BoardResponseDTO updateBoard(Integer id, BoardUpdateDTO dto);
+
+    void deleteBoard(Integer id);
 }

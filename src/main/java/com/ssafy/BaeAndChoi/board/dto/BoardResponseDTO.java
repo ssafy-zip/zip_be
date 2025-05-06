@@ -1,15 +1,20 @@
 package com.ssafy.BaeAndChoi.board.dto;
 
-import lombok.Getter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Getter
-public class BoardInputDTO {
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class BoardResponseDTO {
     private Integer id;
-    private Integer userId;
     private String title;
     private String content;
+    private Integer writerId;
+    private String writerName;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Integer views;
