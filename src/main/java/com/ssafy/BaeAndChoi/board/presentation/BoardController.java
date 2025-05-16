@@ -5,7 +5,10 @@ import com.ssafy.BaeAndChoi.board.dto.BoardRequestDTO;
 import com.ssafy.BaeAndChoi.board.dto.BoardResponseDTO;
 import com.ssafy.BaeAndChoi.board.dto.BoardUpdateDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,8 +20,13 @@ public class BoardController {
     private final BoardService boardService;
 
     @PostMapping
-    public ResponseEntity<BoardResponseDTO> create(@RequestBody BoardRequestDTO dto){
-        return ResponseEntity.ok(boardService.createBoard(dto));
+    public ResponseEntity<BoardResponseDTO> createBoard(
+            @RequestBody BoardRequestDTO request,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        String userId = userDetails.getUsername();  // JWT 의 subject
+        BoardResponseDTO result = boardService.createBoard(userId, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
     @GetMapping("/{id}")

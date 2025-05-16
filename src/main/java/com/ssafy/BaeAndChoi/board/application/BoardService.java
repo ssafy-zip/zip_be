@@ -7,7 +7,7 @@ import com.ssafy.BaeAndChoi.board.dto.BoardUpdateDTO;
 import java.util.List;
 
 public interface BoardService {
-    BoardResponseDTO createBoard(BoardRequestDTO dto);
+    BoardResponseDTO createBoard(String userId, BoardRequestDTO dto);
 
     BoardResponseDTO getBoardById(Integer id);
 

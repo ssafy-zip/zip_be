@@ -23,19 +23,24 @@ public class BoardServiceImpl implements BoardService {
 
     @Override
     @Transactional
-    public BoardResponseDTO createBoard(BoardRequestDTO dto) {
-        User writer = userRepository.findById(dto.getWriterId())
+    public BoardResponseDTO createBoard(String userId, BoardRequestDTO dto) {
+        // 1) JWT subject(userId)로 User 조회
+        User writer = userRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("사용자 정보 없음"));
+
+        // 2) 엔티티 빌드
         Board board = Board.builder()
                 .title(dto.getTitle())
                 .content(dto.getContent())
+                .type(dto.getType())
                 .writer(writer)
                 .views(0)
                 .likes(0)
                 .build();
 
-        Board svaed = boardRepository.save(board);
-        return toDTO(svaed);
+        // 3) 저장 및 DTO 변환
+        Board saved = boardRepository.save(board);
+        return toDTO(saved);
     }
 
     @Override
