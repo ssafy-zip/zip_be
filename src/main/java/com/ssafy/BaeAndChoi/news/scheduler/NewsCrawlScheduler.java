@@ -12,8 +12,7 @@ import java.time.format.DateTimeFormatter;
 @RequiredArgsConstructor
 public class NewsCrawlScheduler {
 
-    private final
-    NewsCrawlingService crawlingService;
+    private final NewsCrawlingService crawlingService;
     private static final DateTimeFormatter YMD = DateTimeFormatter.ofPattern("yyyyMMdd");
 
     /**

@@ -71,32 +71,31 @@ public class NewsCrawlingService {
         Elements items = doc.select("ul#land_news_list li.news_item");
         for (Element item : items) {
             Element linkEl  = item.selectFirst("a");
+            Element imgEl   = item.selectFirst("div.thumb_img.ss img");
             Element titleEl = item.selectFirst("div.text > p.title");
             Element descEl  = item.selectFirst("div.text > p.description");
             Element srcEl   = item.selectFirst("div.text > p.description.source");
 
             if (linkEl == null || titleEl == null) continue;
 
-            String link        = linkEl.attr("href").trim();
+            String link        = linkEl.absUrl("href");
+            String imageUrl    = imgEl  != null ? imgEl.attr("src").trim() : "";
             String title       = titleEl.text().trim();
-            String description = descEl != null ? descEl.text().trim() : "";
-            String source      = srcEl  != null ? srcEl.text().trim() : "";
+            String description = descEl  != null ? descEl.text().trim() : "";
+            String source      = srcEl   != null ? srcEl.text().trim() : "";
 
-            //이미 등록된 기사인 경우 건너뜀
-            if (newsRepository.existsByLink(link)) {
-                log.debug("이미 등록된 링크, 건너뜀: {}", link);
-                continue;
-            }
+            if (newsRepository.existsByLink(link)) continue;
+
             News news = News.builder()
                     .title(title)
                     .link(link)
                     .description(description)
                     .source(source)
+                    .imageUrl(imageUrl)          // ← 넣어 줌
                     .build();
-
             newsList.add(news);
         }
-
         newsRepository.saveAll(newsList);
     }
+
 }
