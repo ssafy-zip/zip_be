@@ -3,6 +3,7 @@ package com.ssafy.BaeAndChoi.user.application;
 import com.ssafy.BaeAndChoi.exception.BadRequestException;
 import com.ssafy.BaeAndChoi.user.domain.User;
 import com.ssafy.BaeAndChoi.user.dto.UserInputDTO;
+import com.ssafy.BaeAndChoi.user.enums.Role;
 import com.ssafy.BaeAndChoi.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +27,7 @@ public class UserService {
                 .password(input.getPassword())
                 .phone(input.getPhone())
                 .email(input.getEmail())
-                .role(input.getRole())
+                .role(Role.USER)
                 .build();
 
         userRepository.save(user);
