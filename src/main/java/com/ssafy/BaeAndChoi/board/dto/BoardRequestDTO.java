@@ -10,5 +10,5 @@ import lombok.*;
 public class BoardRequestDTO {
     private String title;
     private String content;
-    private PostType type;
+    private PostType category;
 }

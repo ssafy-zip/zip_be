@@ -1,5 +1,8 @@
 package com.ssafy.BaeAndChoi.board.domain;
 
+import lombok.Getter;
+
+@Getter
 public enum PostType {
     NOTICE("공지"),
     INFO("정보"),

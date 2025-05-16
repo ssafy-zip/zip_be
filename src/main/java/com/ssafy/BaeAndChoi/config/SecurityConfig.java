@@ -42,6 +42,8 @@ public class SecurityConfig {
                         ).permitAll()
                         // 로그인·회원가입만 공개
                         .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/boards/**").permitAll()
+                        // 그 외는 인증 필요
                         .anyRequest().authenticated()
                 )
                 .authenticationManager(authenticationManager(http))
@@ -49,6 +51,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
     @Bean
     public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {

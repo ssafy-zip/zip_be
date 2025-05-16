@@ -1,17 +1,18 @@
 package com.ssafy.BaeAndChoi.board.presentation;
 
 import com.ssafy.BaeAndChoi.board.application.BoardService;
+import com.ssafy.BaeAndChoi.board.domain.Board;
+import com.ssafy.BaeAndChoi.board.dto.BoardDetailResponseDTO;
 import com.ssafy.BaeAndChoi.board.dto.BoardRequestDTO;
 import com.ssafy.BaeAndChoi.board.dto.BoardResponseDTO;
 import com.ssafy.BaeAndChoi.board.dto.BoardUpdateDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/boards")
@@ -30,13 +31,21 @@ public class BoardController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BoardResponseDTO> getById(@PathVariable Integer id){
-        return ResponseEntity.ok(boardService.getBoardById(id));
+    public ResponseEntity<BoardDetailResponseDTO> getBoardDetail(@PathVariable Integer id) {
+        Board board = boardService.findById(id);
+        return ResponseEntity.ok(BoardDetailResponseDTO.fromEntity(board));
     }
 
+
     @GetMapping
-    public ResponseEntity<List<BoardResponseDTO>> getAll(){
-        return ResponseEntity.ok(boardService.getAllBoards());
+    public ResponseEntity<Page<BoardResponseDTO>> getBoards(
+            @RequestParam(required = false) String category,
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        Page<BoardResponseDTO> boards = boardService.getBoards(category, sort, page, size);
+        return ResponseEntity.ok(boards);
     }
 
     @PutMapping("/{id}")
