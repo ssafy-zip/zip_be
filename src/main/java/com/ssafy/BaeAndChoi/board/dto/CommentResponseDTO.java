@@ -4,21 +4,25 @@ import com.ssafy.BaeAndChoi.board.domain.Comment;
 import lombok.*;
 import java.time.LocalDateTime;
 
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
 public class CommentResponseDTO {
-    private Integer id;
+    private Long id;
     private String content;
     private String writerName;
+    private String writerId;   // <-- 추가
     private LocalDateTime createdAt;
 
-    public static CommentResponseDTO fromEntity(Comment entity) {
+    public static CommentResponseDTO fromEntity(Comment c) {
         return CommentResponseDTO.builder()
-            .id(entity.getId())
-            .content(entity.getContent())
-            .writerName(entity.getWriter().getName()) // User#getName() 등 실제 메서드명에 맞춰 수정
-            .createdAt(entity.getCreatedAt())
-            .build();
+                .id(Long.valueOf(c.getId()))
+                .content(c.getContent())
+                .writerName(c.getWriter().getName())
+                .writerId(c.getWriter().getUserId())
+                .createdAt(c.getCreatedAt())
+                .build();
     }
 }
+

@@ -1,9 +1,8 @@
 package com.ssafy.BaeAndChoi.board.application;
 
 import com.ssafy.BaeAndChoi.board.domain.Board;
-import com.ssafy.BaeAndChoi.board.dto.BoardRequestDTO;
-import com.ssafy.BaeAndChoi.board.dto.BoardResponseDTO;
-import com.ssafy.BaeAndChoi.board.dto.BoardUpdateDTO;
+import com.ssafy.BaeAndChoi.board.domain.Comment;
+import com.ssafy.BaeAndChoi.board.dto.*;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -22,4 +21,11 @@ public interface BoardService {
     Page<BoardResponseDTO> getBoards(String category, String sort, int page, int size);
 
     Board findById(Integer id);
+
+    List<Comment> getComments(Integer boardId);
+    CommentResponseDTO addComment(Integer boardId, String userId, CommentRequestDTO dto);
+
+    void deleteComment(String userId, Integer boardId, Integer commentId);
+    CommentResponseDTO updateComment(String userId, Integer boardId, Integer commentId, CommentRequestDTO request);
+
 }

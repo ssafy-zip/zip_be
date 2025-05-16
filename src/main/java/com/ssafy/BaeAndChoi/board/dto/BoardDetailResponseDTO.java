@@ -14,6 +14,7 @@ public class BoardDetailResponseDTO {
     private Integer id;
     private String title;
     private String content;
+    private String writerId;
     private String writerName;
     private PostType category;
     private LocalDateTime createdAt;
@@ -31,7 +32,8 @@ public class BoardDetailResponseDTO {
                 .id(entity.getId())
                 .title(entity.getTitle())
                 .content(entity.getContent())
-                .writerName(entity.getWriter().getName()) // User#getName() 등 실제 메서드명에 맞춰 수정
+                .writerId(entity.getWriter().getUserId())
+                .writerName(entity.getWriter().getName())
                 .category(entity.getCategory())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
