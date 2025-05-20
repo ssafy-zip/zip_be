@@ -40,8 +40,8 @@ public class SecurityConfig {
                                 "/error","/favicon.ico","/**/*.css","/**/*.js",
                                 "/**/*.png","/**/*.jpg","/**/*.svg", "/api/news/**"
                         ).permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users").permitAll()
-                                .requestMatchers(HttpMethod.GET,  "/api/boards/**").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users","/api/chat/").permitAll()
+                                .requestMatchers(HttpMethod.GET,  "/api/boards/**","/api/chat/**").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/boards/**/comments").authenticated()
                                 .requestMatchers(HttpMethod.DELETE, "/api/boards/**/comments/**").authenticated()
                                 .requestMatchers(HttpMethod.DELETE, "/api/boards/**").authenticated()
