@@ -91,7 +91,7 @@ public class NewsCrawlingService {
                     .link(link)
                     .description(description)
                     .source(source)
-                    .imageUrl(imageUrl)          // ← 넣어 줌
+                    .imageUrl(imageUrl)
                     .build();
             newsList.add(news);
         }
