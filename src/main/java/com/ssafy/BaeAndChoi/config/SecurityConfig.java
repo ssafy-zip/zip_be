@@ -38,9 +38,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html",
                                 "/error","/favicon.ico","/**/*.css","/**/*.js",
-                                "/**/*.png","/**/*.jpg","/**/*.svg", "/api/news/**"
+                                "/**/*.png","/**/*.jpg","/**/*.svg", "/api/news/**","/api/chat/**"
                         ).permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users","/api/chat/").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/users/login", "/api/users/**").permitAll()
                                 .requestMatchers(HttpMethod.GET,  "/api/boards/**","/api/chat/**").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/boards/**/comments").authenticated()
                                 .requestMatchers(HttpMethod.DELETE, "/api/boards/**/comments/**").authenticated()
