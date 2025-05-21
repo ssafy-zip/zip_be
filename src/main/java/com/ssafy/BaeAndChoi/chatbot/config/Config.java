@@ -28,6 +28,7 @@ public class Config {
     public static final String NEWS_SUMMATION_PROMPT = """
     아래에 있는 최근 20개의 뉴스 기사를 각 기사별로 간단하게 요약해주세요.
     기사를 직접 검색해서 요약해주세요.
+    마크다운 형식이 아닌, HTML로 제공해주세요.
     • 제목과 기사 URL이 함께 제공됩니다.
     • “⚠️ 유의사항” 섹션으로 핵심 포인트를 맨 끝에 정리해 주세요.
     """;
