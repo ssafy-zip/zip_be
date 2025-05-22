@@ -9,6 +9,7 @@ import com.ssafy.BaeAndChoi.user.dto.UserUpdateRequestDTO;
 import com.ssafy.BaeAndChoi.user.enums.Role;
 import com.ssafy.BaeAndChoi.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -73,5 +74,12 @@ public class UserService {
 
         user.setPassword(passwordEncoder.encode(newPassword));
         return "success update password";
+    }
+
+    public String findUserIdByEmail(@NotBlank String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BadRequestException("User does not exist"));
+
+        return user.getUserId();
     }
 }

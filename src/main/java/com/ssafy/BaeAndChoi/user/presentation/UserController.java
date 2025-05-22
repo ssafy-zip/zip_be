@@ -1,10 +1,14 @@
 package com.ssafy.BaeAndChoi.user.presentation;
 
 import com.ssafy.BaeAndChoi.config.util.JwtUtil;
+import com.ssafy.BaeAndChoi.email.application.EmailService;
+import com.ssafy.BaeAndChoi.email.domain.FindIdRequest;
+import com.ssafy.BaeAndChoi.exception.BadRequestException;
 import com.ssafy.BaeAndChoi.user.application.UserService;
 import com.ssafy.BaeAndChoi.user.domain.User;
 import com.ssafy.BaeAndChoi.user.dto.*;
 import com.ssafy.BaeAndChoi.user.enums.Role;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -27,6 +31,7 @@ import java.util.Map;
 public class UserController {
 
     private final UserService userService;
+    private final EmailService emailService;
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
 
@@ -88,5 +93,22 @@ public class UserController {
         String userId = userDetails.getUsername();
         log.info("비밀번호 변경 진행");
         return ResponseEntity.ok(userService.updatePassword(userId,newPassword));
+    }
+
+    /**
+     * 이메일로 아이디를 전송하는 엔드포인트
+     */
+    @PostMapping("/find-id")
+    public ResponseEntity<?> findId(@Valid @RequestBody FindIdRequest dto) {
+        // 1) 이메일로 조회된 사용자 아이디 가져오기
+        String userId = userService.findUserIdByEmail(dto.getEmail());
+        if (userId == null) {
+            throw new BadRequestException("등록된 아이디가 없습니다.");
+        }
+
+        // 2) 아이디 찾기 메일 발송
+        emailService.sendFindIdEmail(dto.getEmail(), userId);
+
+        return ResponseEntity.ok(Map.of("message", "입력하신 이메일로 아이디를 전송했습니다."));
     }
 }
