@@ -74,6 +74,7 @@ public class UserService {
                 .orElseThrow(() -> new BadRequestException("User does not exist"));
 
         user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
         return "success update password";
     }
 

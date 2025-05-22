@@ -87,10 +87,10 @@ public class UserController {
     }
 
     @PostMapping("updatePassword")
-    public ResponseEntity<String> updatePassword(@RequestBody String newPassword,@AuthenticationPrincipal UserDetails userDetails) {
+    public ResponseEntity<String> updatePassword(@RequestBody PasswordUpdateRequestDTO dto,@AuthenticationPrincipal UserDetails userDetails) {
         String userId = userDetails.getUsername();
         log.info("비밀번호 변경 진행");
-        return ResponseEntity.ok(userService.updatePassword(userId,newPassword));
+        return ResponseEntity.ok(userService.updatePassword(userId,dto.getNewPassword()));
     }
 
     /**
