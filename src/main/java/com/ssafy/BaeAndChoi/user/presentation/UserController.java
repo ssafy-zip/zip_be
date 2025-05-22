@@ -108,6 +108,6 @@ public class UserController {
         // HTML 이메일 보내기
         emailService.sendFindIdHtmlEmail(dto.getEmail(), userId);
 
-        return ResponseEntity.ok(Map.of("message", "회원가입 한 이메일로 아이디를 발송했습니다."));
+        return ResponseEntity.ok(Map.of("message", "회원가입시 사용하신 이메일로 아이디를 발송했습니다."));
     }
 }
