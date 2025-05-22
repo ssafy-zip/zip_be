@@ -61,4 +61,17 @@ public class Board {
     /** 이 게시글에 달린 댓글 목록 */
     @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Comment> comments = new ArrayList<>();
+
+    /** 게시글에 첨부된 이미지들 */
+    @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<BoardImage> images = new ArrayList<>();
+
+    // 편의 메서드: BoardImage 추가
+    public void addImage(String url) {
+        BoardImage img = BoardImage.builder()
+                .board(this)
+                .imageUrl(url)
+                .build();
+        this.images.add(img);
+    }
 }
