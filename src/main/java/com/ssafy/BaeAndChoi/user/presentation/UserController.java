@@ -8,14 +8,12 @@ import com.ssafy.BaeAndChoi.user.application.UserService;
 import com.ssafy.BaeAndChoi.user.domain.User;
 import com.ssafy.BaeAndChoi.user.dto.*;
 import com.ssafy.BaeAndChoi.user.enums.Role;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.AuthenticatedPrincipal;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -109,5 +107,17 @@ public class UserController {
         emailService.sendFindIdHtmlEmail(dto.getEmail(), userId);
 
         return ResponseEntity.ok(Map.of("message", "회원가입시 사용하신 이메일로 아이디를 발송했습니다."));
+    }
+
+    @PostMapping("/canExchangePassword")
+    public ResponseEntity<String> canExchangePassword(@RequestBody ExchangablePasswordRequestDTO dto) {
+        boolean exchangable = userService.checkExchangable(dto.getUserId(),dto.getEmail());
+
+        return ResponseEntity.ok(exchangable ? "true" : "false");
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<String> resetPassword(@RequestParam String userId, @RequestBody ResetPasswordRequestDTO dto){
+        return ResponseEntity.ok(userService.resetPassword(userId,dto.getPassword()));
     }
 }

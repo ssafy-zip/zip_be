@@ -13,4 +13,5 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     void deleteByUserId(String userId);
 
     Optional<User> findByEmail(@NotBlank String email);
+    Optional<User> findUserByUserIdAndEmail(String userId, String email);
 }
