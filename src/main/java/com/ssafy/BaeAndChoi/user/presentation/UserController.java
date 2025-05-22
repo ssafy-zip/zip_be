@@ -99,16 +99,15 @@ public class UserController {
      * 이메일로 아이디를 전송하는 엔드포인트
      */
     @PostMapping("/find-id")
-    public ResponseEntity<?> findId(@Valid @RequestBody FindIdRequest dto) {
-        // 1) 이메일로 조회된 사용자 아이디 가져오기
+    public ResponseEntity<?> findId(@RequestBody FindIdRequest dto) {
         String userId = userService.findUserIdByEmail(dto.getEmail());
         if (userId == null) {
             throw new BadRequestException("등록된 아이디가 없습니다.");
         }
 
-        // 2) 아이디 찾기 메일 발송
-        emailService.sendFindIdEmail(dto.getEmail(), userId);
+        // HTML 이메일 보내기
+        emailService.sendFindIdHtmlEmail(dto.getEmail(), userId);
 
-        return ResponseEntity.ok(Map.of("message", "입력하신 이메일로 아이디를 전송했습니다."));
+        return ResponseEntity.ok(Map.of("message", "이메일을 발송했습니다."));
     }
 }
