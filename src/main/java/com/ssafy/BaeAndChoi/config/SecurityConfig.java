@@ -53,7 +53,7 @@ public class SecurityConfig {
                                 "/swagger-ui/**","/v3/api-docs/**","/swagger-ui.html",
                                 "/error","/favicon.ico","/**/*.css","/**/*.js",
                                 "/api/apartments/**", "/api/lwdCd/**",
-                                "/**/*.png","/**/*.jpg","/**/*.svg", "/api/news/**","/api/chat/**","/api/aws/**", "/api/interestHouse/**"
+                                "/**/*.png","/**/*.jpg","/**/*.svg", "/api/news/**","/api/chat/**","/api/aws/**"
                         ).permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/users/**","/api/users/login").permitAll()
                                 .requestMatchers(HttpMethod.GET,  "/api/boards/**","/api/chat/**","/api/users/**").permitAll()
