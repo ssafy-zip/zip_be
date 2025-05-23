@@ -44,7 +44,7 @@ public class InterestHouseController {
     }
 
     @GetMapping("/interestHouses")
-    public ResponseEntity<List<Apartment>> getInterestHouses(@AuthenticationPrincipal UserDetails userDetails, @RequestParam(required = false) String si,
+    public ResponseEntity<List<Apartment>> getInterestHouses(@AuthenticationPrincipal UserDetails userDetails, @RequestParam(required = false) String aptName, @RequestParam(required = false) String si,
                                                                 @RequestParam(required = false) String gun,
                                                                 @RequestParam(required = false) String gu) {
         if(userDetails == null){
@@ -52,6 +52,16 @@ public class InterestHouseController {
         }
         String userId = userDetails.getUsername();
 
-        return ResponseEntity.ok(interestHouseService.getInterestApartments(userId, si, gun, gu));
+        return ResponseEntity.ok(interestHouseService.getInterestApartments(userId, aptName, si, gun, gu));
+    }
+
+    @GetMapping("/isInterestHouses")
+    public ResponseEntity<String> checkIsInterestHouses(@AuthenticationPrincipal UserDetails userDetails, @RequestParam String aptSeq) {
+        if(userDetails == null){
+            return ResponseEntity.ok("false");
+        }
+
+        String userId = userDetails.getUsername();
+        return ResponseEntity.ok(interestHouseService.isInterestApartment(userId,aptSeq));
     }
 }
