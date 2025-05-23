@@ -42,7 +42,7 @@ public class InterestHouseController {
     }
 
     @GetMapping("/interestHouses")
-    public ResponseEntity<List<ApartmentDTO>> getInterestHouses(@AuthenticationPrincipal UserDetails userDetails, @RequestParam(required = false) String si,
+    public ResponseEntity<List<Apartment>> getInterestHouses(@AuthenticationPrincipal UserDetails userDetails, @RequestParam(required = false) String si,
                                                                 @RequestParam(required = false) String gun,
                                                                 @RequestParam(required = false) String gu) {
         String userId = userDetails.getUsername();

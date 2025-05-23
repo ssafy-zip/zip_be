@@ -70,39 +70,10 @@ public class InterestHouseService {
      * @param gu     동(구) 코드 (umdCd), null일 경우 전체
      * @return 필터된 관심 아파트 목록
      */
-    public List<ApartmentDTO> getInterestApartments(String userId, String si, String gun, String gu) {
-        List<Apartment> list = interestHouseRepository.findInterestApartmentsByUserAndRegion(userId, si, gun, gu);
-        return list.stream().map(apt -> {
-            List<ApartmentDealDTO> dealDtos = apt.getDeals().stream()
-                    .map(d -> ApartmentDealDTO.builder()
-                            .id(d.getId())
-                            .dealYmd(d.getDealYmd())
-                            .dealDay(d.getDealDay())
-                            .dealAmount(d.getDealAmount())
-                            .excluUseAr(d.getExcluUseAr())
-                            .floor(d.getFloor())
-                            .build())
-                    .collect(Collectors.toList());
-
-            return ApartmentDTO.builder()
-                    .aptSeq(apt.getAptSeq())
-                    .aptNm(apt.getAptNm())
-                    .bonbun(apt.getBonbun())
-                    .bubun(apt.getBubun())
-                    .buildYear(apt.getBuildYear())
-                    .umdCd(apt.getUmdCd())
-                    .umdNm(apt.getUmdNm())
-                    .roadNm(apt.getRoadNm())
-                    .roadNmBonbun(apt.getRoadNmBonbun())
-                    .roadNmBubun(apt.getRoadNmBubun())
-                    .roadNmCd(apt.getRoadNmCd())
-                    .roadNmSeq(apt.getRoadNmSeq())
-                    .roadNmSggCd(apt.getRoadNmSggCd())
-                    .roadNmbCd(apt.getRoadNmbCd())
-                    .sggCd(apt.getSggCd())
-                    .landCd(apt.getLandCd())
-                    .deals(dealDtos)
-                    .build();
-        }).collect(Collectors.toList());
+    public List<Apartment> getInterestApartments(String userId, String si, String gun, String gu) {
+        return interestHouseRepository.findInterestHousesByUserAndRegion(userId, si, gun, gu)
+                .stream()
+                .map(InterestHouse::getApartment)
+                .collect(Collectors.toList());
     }
 }

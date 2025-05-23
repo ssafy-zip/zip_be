@@ -24,13 +24,15 @@ public interface InterestHouseRepository extends JpaRepository<InterestHouse, In
      * @param gun    군 코드 (sggCd 뒤 3자리), null일 경우 무시
      * @param gu     동(구) 코드 (umdCd), null일 경우 무시
      */
-    @Query("SELECT ih.apartment FROM InterestHouse ih " +
+    @Query("SELECT DISTINCT ih FROM InterestHouse ih " +
+            "JOIN FETCH ih.apartment apt " +
+            "LEFT JOIN FETCH apt.deals d " +
             "JOIN ih.user u " +
             "WHERE u.userId = :userId " +
-            "AND (:si IS NULL OR substring(ih.apartment.sggCd, 1, 2) = :si) " +
-            "AND (:gun IS NULL OR substring(ih.apartment.sggCd, 3, 3) = :gun) " +
-            "AND (:gu IS NULL OR ih.apartment.umdCd = :gu)")
-    List<Apartment> findInterestApartmentsByUserAndRegion(
+            "AND (:si IS NULL OR substring(apt.sggCd,1,2)=:si) " +
+            "AND (:gun IS NULL OR substring(apt.sggCd,3,3)=:gun) " +
+            "AND (:gu IS NULL OR apt.umdCd = :gu)")
+    List<InterestHouse> findInterestHousesByUserAndRegion(
             @Param("userId") String userId,
             @Param("si") String si,
             @Param("gun") String gun,
