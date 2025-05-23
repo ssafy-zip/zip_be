@@ -23,10 +23,15 @@ public class InterestRegionService {
     private final UserService userService;
 
     @Transactional
-    public String insertInterestRegion(String userId, String lwdcd){
+    public String insertInterestRegion(String userId, String lwdcd) {
         User user = userService.getUser(userId);
         LwdCd lwdCd = lwdCdService.findLwdCdByCode(lwdcd)
                 .orElseThrow(() -> new BadRequestException("읍면동 코드가 잘못되었습니다."));
+
+        // 중복 검사
+        if (interestRegionRepository.existsByUserAndLwdCd(user, lwdCd)) {
+            throw new BadRequestException("이미 관심지역으로 등록되어 있습니다.");
+        }
 
         InterestRegion interestRegion = InterestRegion.builder()
                 .user(user)
@@ -59,5 +64,13 @@ public class InterestRegionService {
         interestRegionRepository.delete(interestRegion);
 
         return "success";
+    }
+
+    public String isInterestRegionExist(String userId, String code){
+        User user = userService.getUser(userId);
+        LwdCd lwdCd = lwdCdService.findLwdCdByCode(code)
+                .orElseThrow(() -> new BadRequestException("법정동 코드가 잘못되었습니다."));
+
+        return interestRegionRepository.existsByUserAndLwdCd(user,lwdCd) ? "true" : "false";
     }
 }

@@ -39,4 +39,10 @@ public class InterestRegionContoller {
 
         return ResponseEntity.ok(interestRegionService.deleteInterestRegion(userId,lwdCd));
     }
+
+    @GetMapping("/isInterestRegion")
+    public ResponseEntity<String> isInterestRegion(@AuthenticationPrincipal UserDetails userDetails, String lwdCd) {
+        String userId = userDetails.getUsername();
+        return ResponseEntity.ok(interestRegionService.isInterestRegionExist(userId,lwdCd));
+    }
 }

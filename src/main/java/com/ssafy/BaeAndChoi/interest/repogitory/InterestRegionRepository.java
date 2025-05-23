@@ -12,6 +12,6 @@ import java.util.Optional;
 @Repository
 public interface InterestRegionRepository extends JpaRepository<InterestRegion, Integer> {
     List<InterestRegion> findAllByUser(User user);
-
+    boolean existsByUserAndLwdCd(User user, LwdCd lwdCd);
     Optional<InterestRegion> findByLwdCdAndUser(LwdCd lwdCd, User user);
 }
