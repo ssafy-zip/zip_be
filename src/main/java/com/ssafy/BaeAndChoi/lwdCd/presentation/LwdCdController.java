@@ -3,6 +3,7 @@ package com.ssafy.BaeAndChoi.lwdCd.presentation;
 import com.ssafy.BaeAndChoi.lwdCd.application.LwdCdService;
 import com.ssafy.BaeAndChoi.lwdCd.dto.LwdCdResponseDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,5 +33,12 @@ public class LwdCdController {
         return lwdCdService.findUmdListBySggCode(code).stream()
                 .map(LwdCdResponseDTO::fromEntity)
                 .toList();
+    }
+
+    @GetMapping("/{code}")
+    public ResponseEntity<LwdCdResponseDTO> getLwdCdByCode(@PathVariable String code) {
+        return lwdCdService.findLwdCdByCode(code)
+                .map(entity -> ResponseEntity.ok(LwdCdResponseDTO.fromEntity(entity)))
+                .orElse(ResponseEntity.notFound().build());
     }
 }
