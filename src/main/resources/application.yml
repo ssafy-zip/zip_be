@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:application-secret.yml
   ai:
     openai:
       api-key: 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
@@ -10,7 +12,7 @@ spring:
   data:
     mongodb:
       uri: >-
-        mongodb://admin:admin@localhost:27017/chat_log?authSource=admin
+        mongodb://rootuser:rootuser@yaguhang.kro.kr:27017/chat_log?authSource=admin
   servlet:
     multipart:
       max-file-size: 100MB
