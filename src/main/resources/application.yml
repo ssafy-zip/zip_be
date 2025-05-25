@@ -12,7 +12,7 @@ spring:
   data:
     mongodb:
       uri: >-
-        mongodb://admin:admin@localhost:27017/chat_log?authSource=admin
+        mongodb://rootuser:rootuser@yaguhang.kro.kr:27017/chat_log?authSource=admin
   servlet:
     multipart:
       max-file-size: 100MB
