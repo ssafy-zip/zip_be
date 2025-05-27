@@ -79,3 +79,14 @@ server:
 API:
   #  key: eq3Do1yF57fqENuUSWwSlibvbOtmwRIgJLStRfGz%2BK1CqY6rKvCGH7vfXUZmXgmv0XWVGa7kGz7W0Cnz5EKA4w%3D%3D
   key: HxOyWELR4%2BV9WjbW9tXrWxbLIltDDBxO%2BPOauSoEoX89hxTKbVwLTdbeJrjBcopS8sFAzNouP3zoXCJFB5R3VQ%3D%3D
+cloud:
+  aws:
+    credentials:
+      access-key: AKIA6ODUZVK7N2P6RB6C
+      secret-key: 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
+    s3:
+      bucket: yaguhang-bucket
+    region:
+      static: ap-northeast-2
+    stack:
+      auto: false
